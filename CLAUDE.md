@@ -16,6 +16,12 @@ mvn compile                                                # compile production 
 mvn exec:java                                              # run the game
 ```
 
+## Git Rule — Non-Negotiable
+
+**Never commit without explicit user confirmation first.**
+
+Always show what would be committed and ask before running `git commit`.
+
 ## TDD Rule — Non-Negotiable
 
 **No production code may be written without a failing test first.**
