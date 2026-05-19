@@ -93,4 +93,13 @@ class GameEngineTest {
         engine.tick();
         assertEquals(2, state.getLives());
     }
+
+    @Test
+    void launchAfterBallLostResetsBallAbovePaddle() {
+        board.setBall(new Ball(new Position(10, 23), new Velocity(1, 1)));
+        state.setPhase(GameState.Phase.BALL_LOST);
+        engine.launchBall();
+        assertEquals(GameState.Phase.PLAYING, state.getPhase());
+        assertTrue(board.getBall().getPosition().y() < board.getPaddle().getY());
+    }
 }

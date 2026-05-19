@@ -15,13 +15,13 @@ public class Paddle {
     public int getX() { return x; }
     public int getY() { return y; }
     public int getWidth() { return width; }
-    public int getRightEdge() { throw new UnsupportedOperationException("not implemented yet"); }
+    public int getRightEdge() { return x + width - 1; }
 
     public void moveLeft(int boardWidth) {
-        throw new UnsupportedOperationException("not implemented yet");
+        if (x > 1) x--;
     }
 
     public void moveRight(int boardWidth) {
-        throw new UnsupportedOperationException("not implemented yet");
+        if (getRightEdge() < boardWidth - 2) x++;
     }
 }

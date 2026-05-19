@@ -16,7 +16,7 @@ public final class Position {
     public double y() { return y; }
 
     public Position translate(Velocity v) {
-        throw new UnsupportedOperationException("not implemented yet");
+        return new Position(x + v.dx(), y + v.dy());
     }
 
     @Override

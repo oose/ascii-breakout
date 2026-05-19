@@ -27,11 +27,17 @@ public class GameState {
     public Phase getPhase() { return phase; }
     public int getLevel() { return level; }
 
-    public void addScore(int points) { throw new UnsupportedOperationException("not implemented yet"); }
+    public void addScore(int points) { score += points; }
 
-    public void loseLife() { throw new UnsupportedOperationException("not implemented yet"); }
+    public void loseLife() {
+        lives--;
+        phase = (lives <= 0) ? Phase.GAME_OVER : Phase.BALL_LOST;
+    }
 
-    public void setPhase(Phase phase) { throw new UnsupportedOperationException("not implemented yet"); }
+    public void setPhase(Phase phase) { this.phase = phase; }
 
-    public void nextLevel() { throw new UnsupportedOperationException("not implemented yet"); }
+    public void nextLevel() {
+        level++;
+        phase = Phase.WAITING;
+    }
 }

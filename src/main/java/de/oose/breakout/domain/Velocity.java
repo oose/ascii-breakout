@@ -15,8 +15,8 @@ public final class Velocity {
     public double dx() { return dx; }
     public double dy() { return dy; }
 
-    public Velocity reflectX() { throw new UnsupportedOperationException("not implemented yet"); }
-    public Velocity reflectY() { throw new UnsupportedOperationException("not implemented yet"); }
+    public Velocity reflectX() { return new Velocity(-dx, dy); }
+    public Velocity reflectY() { return new Velocity(dx, -dy); }
 
     @Override
     public boolean equals(Object o) {

@@ -11,7 +11,7 @@ import de.oose.breakout.rendering.Renderer;
 
 public class Main {
 
-    private static final int TICK_MILLIS = 50;
+    private static final int TICK_MILLIS = 100;
 
     public static void main(String[] args) throws InterruptedException {
         GameBoard board = GameBoard.createDefault();
@@ -24,17 +24,25 @@ public class Main {
         System.out.print("\033[2J\033[H");
 
         while (state.getPhase() != GameState.Phase.GAME_OVER) {
-            InputSource.Command cmd = input.readCommand();
-            switch (cmd) {
-                case MOVE_LEFT  -> engine.movePaddleLeft();
-                case MOVE_RIGHT -> engine.movePaddleRight();
-                case LAUNCH     -> engine.launchBall();
-                case QUIT       -> { return; }
-                default         -> {}
+            InputSource.Command cmd;
+            while ((cmd = input.readCommand()) != InputSource.Command.NONE) {
+                switch (cmd) {
+                    case MOVE_LEFT  -> engine.movePaddleLeft();
+                    case MOVE_RIGHT -> engine.movePaddleRight();
+                    case LAUNCH     -> engine.launchBall();
+                    case QUIT       -> { return; }
+                    default         -> {}
+                }
             }
             engine.tick();
             System.out.print("\033[H");
             renderer.render(board, state);
+            if (state.getPhase() == GameState.Phase.WAITING
+                    || state.getPhase() == GameState.Phase.BALL_LOST) {
+                System.out.println("  Press SPACE to launch");
+            } else {
+                System.out.println("                       ");
+            }
             Thread.sleep(TICK_MILLIS);
         }
 

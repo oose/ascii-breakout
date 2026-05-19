@@ -22,7 +22,7 @@ public class Brick {
     public BrickColor getColor() { return color; }
     public boolean isDestroyed() { return destroyed; }
 
-    public void destroy() { throw new UnsupportedOperationException("not implemented yet"); }
+    public void destroy() { destroyed = true; }
 
-    public int getPoints() { throw new UnsupportedOperationException("not implemented yet"); }
+    public int getPoints() { return color.getPoints(); }
 }

@@ -14,10 +14,10 @@ public class Ball {
     public Velocity getVelocity() { return velocity; }
 
     public void move() {
-        throw new UnsupportedOperationException("not implemented yet");
+        position = position.translate(velocity);
     }
 
     public void setVelocity(Velocity velocity) {
-        throw new UnsupportedOperationException("not implemented yet");
+        this.velocity = velocity;
     }
 }

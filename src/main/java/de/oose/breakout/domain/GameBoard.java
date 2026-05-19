@@ -28,7 +28,7 @@ public class GameBoard {
     public List<Brick> getBricks() { return bricks; }
 
     public List<Brick> getActiveBricks() {
-        throw new UnsupportedOperationException("not implemented yet");
+        return bricks.stream().filter(b -> !b.isDestroyed()).toList();
     }
 
     public void setBall(Ball ball) { this.ball = ball; }
@@ -36,6 +36,19 @@ public class GameBoard {
     public void setBricks(List<Brick> bricks) { this.bricks = bricks; }
 
     public static GameBoard createDefault() {
-        throw new UnsupportedOperationException("not implemented yet");
+        GameBoard board = new GameBoard(DEFAULT_WIDTH, DEFAULT_HEIGHT);
+        board.setPaddle(new Paddle(17, 21, 8));
+        board.setBall(new Ball(new Position(21, 20), new Velocity(1, -1)));
+
+        BrickColor[] colors = { BrickColor.YELLOW, BrickColor.GREEN, BrickColor.BLUE, BrickColor.RED, BrickColor.GOLD };
+        int brickWidth = (DEFAULT_WIDTH - 2) / 10;
+        List<Brick> bricks = new ArrayList<>();
+        for (int row = 0; row < BRICK_ROWS; row++) {
+            for (int col = 0; col < 10; col++) {
+                bricks.add(new Brick(1 + col * brickWidth, 2 + row, brickWidth, colors[row]));
+            }
+        }
+        board.setBricks(bricks);
+        return board;
     }
 }
