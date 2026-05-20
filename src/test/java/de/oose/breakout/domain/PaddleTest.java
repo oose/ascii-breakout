@@ -40,4 +40,28 @@ class PaddleTest {
         paddle.moveRight(40);
         assertEquals(31, paddle.getX());
     }
+
+    @Test
+    void movingRightIncrementsPaddleVelocity() {
+        Paddle paddle = new Paddle(10, 20, 8);
+        paddle.moveRight(40);
+        paddle.moveRight(40);
+        assertEquals(2, paddle.getVelocityX());
+    }
+
+    @Test
+    void movingLeftDecrementsPaddleVelocity() {
+        Paddle paddle = new Paddle(10, 20, 8);
+        paddle.moveLeft(40);
+        paddle.moveLeft(40);
+        assertEquals(-2, paddle.getVelocityX());
+    }
+
+    @Test
+    void resetVelocityZeroesVelocity() {
+        Paddle paddle = new Paddle(10, 20, 8);
+        paddle.moveRight(40);
+        paddle.resetVelocity();
+        assertEquals(0, paddle.getVelocityX());
+    }
 }

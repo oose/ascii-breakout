@@ -31,4 +31,11 @@ class BallTest {
         ball.setVelocity(new Velocity(-1, 1));
         assertEquals(new Velocity(-1, 1), ball.getVelocity());
     }
+
+    @Test
+    void setPositionChangesTheBallsPosition() {
+        Ball ball = new Ball(new Position(5, 5), new Velocity(1, 1));
+        ball.setPosition(new Position(10, 3));
+        assertEquals(new Position(10, 3), ball.getPosition());
+    }
 }

@@ -20,4 +20,8 @@ public class Ball {
     public void setVelocity(Velocity velocity) {
         this.velocity = velocity;
     }
+
+    public void setPosition(Position position) {
+        this.position = position;
+    }
 }

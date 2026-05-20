@@ -10,6 +10,10 @@ import de.oose.breakout.domain.Velocity;
 
 public class GameEngine {
 
+    private static final double HIT_INFLUENCE   = 0.75;
+    private static final double PADDLE_INFLUENCE = 0.3;
+    private static final double MAX_DX_RATIO     = 0.9;
+
     private final GameBoard board;
     private final GameState state;
     private final CollisionDetector collisionDetector;
@@ -28,6 +32,8 @@ public class GameEngine {
         if (state.getPhase() != GameState.Phase.PLAYING) return;
 
         Ball ball = board.getBall();
+        Velocity origV = ball.getVelocity();
+
         CollisionResult collision = collisionDetector.detect(
                 ball, board.getPaddle(), board.getActiveBricks(),
                 board.getWidth(), board.getHeight());
@@ -35,11 +41,15 @@ public class GameEngine {
         if (collision.isHitLeftWall() || collision.isHitRightWall()) {
             ball.setVelocity(ball.getVelocity().reflectX());
         }
-        if (collision.isHitTopWall() || collision.isHitPaddle()) {
+        if (collision.isHitTopWall()) {
             ball.setVelocity(ball.getVelocity().reflectY());
+        }
+        if (collision.isHitPaddle()) {
+            ball.setVelocity(computePaddleBounce(ball, board.getPaddle()));
         }
         if (collision.isHitBottom()) {
             state.loseLife();
+            board.getPaddle().resetVelocity();
             return;
         }
         if (collision.getHitBrick() != null) {
@@ -49,7 +59,33 @@ public class GameEngine {
             ball.setVelocity(ball.getVelocity().reflectY());
         }
 
-        ball.move();
+        // Compute raw next position using original (pre-reflection) velocity, then
+        // mirror around the collision surface so the ball lands at the physically
+        // correct sub-tick position instead of overshooting by a full tick.
+        double rawNx = ball.getPosition().x() + origV.dx();
+        double rawNy = ball.getPosition().y() + origV.dy();
+        double nx = rawNx;
+        double ny = rawNy;
+
+        if (collision.isHitLeftWall())  nx = -rawNx;
+        if (collision.isHitRightWall()) nx = 2.0 * (board.getWidth() - 1) - rawNx;
+        if (collision.isHitTopWall())   ny = -rawNy;
+        if (collision.isHitPaddle())    ny = 2.0 * board.getPaddle().getY() - rawNy;
+        if (collision.getHitBrick() != null)
+            ny = 2.0 * collision.getHitBrick().getY() - rawNy;
+
+        ball.setPosition(new Position(nx, ny));
+        board.getPaddle().resetVelocity();
+    }
+
+    private Velocity computePaddleBounce(Ball ball, Paddle paddle) {
+        double speed = Math.hypot(ball.getVelocity().dx(), ball.getVelocity().dy());
+        double center = paddle.getX() + paddle.getWidth() / 2.0;
+        double t = (ball.getPosition().x() - center) / (paddle.getWidth() / 2.0);
+        double newDx = t * speed * HIT_INFLUENCE + paddle.getVelocityX() * PADDLE_INFLUENCE;
+        newDx = Math.max(-speed * MAX_DX_RATIO, Math.min(speed * MAX_DX_RATIO, newDx));
+        double newDy = -Math.sqrt(speed * speed - newDx * newDx);
+        return new Velocity(newDx, newDy);
     }
 
     public void movePaddleLeft() {
