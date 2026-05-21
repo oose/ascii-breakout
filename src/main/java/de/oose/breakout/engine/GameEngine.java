@@ -8,6 +8,10 @@ import de.oose.breakout.domain.Paddle;
 import de.oose.breakout.domain.Position;
 import de.oose.breakout.domain.Velocity;
 
+/**
+ * Orchestrates the game loop: advances physics by one tick, applies collision
+ * responses, updates {@link GameState}, and delegates paddle input.
+ */
 public class GameEngine {
 
     private static final double HIT_INFLUENCE   = 0.75;
@@ -18,6 +22,13 @@ public class GameEngine {
     private final GameState state;
     private final CollisionDetector collisionDetector;
 
+    /**
+     * Creates an engine operating on the given board and state.
+     *
+     * @param board               the play field
+     * @param state               the game session state
+     * @param collisionDetector   stateless collision detector
+     */
     public GameEngine(GameBoard board, GameState state,
                       CollisionDetector collisionDetector) {
         this.board = board;
@@ -25,9 +36,22 @@ public class GameEngine {
         this.collisionDetector = collisionDetector;
     }
 
+    /** Returns the board this engine operates on. */
     public GameBoard getBoard() { return board; }
+
+    /** Returns the game state this engine updates. */
     public GameState getState() { return state; }
 
+    /**
+     * Advances the game by one tick when the phase is {@link GameState.Phase#PLAYING}.
+     * <ol>
+     *   <li>Detects collisions for the next ball position.</li>
+     *   <li>Applies velocity reflections for the hit surface.</li>
+     *   <li>Mirrors the ball's position around the hit surface to avoid overshoot.</li>
+     *   <li>Destroys the hit brick and awards points.</li>
+     *   <li>Loses a life if the ball exits through the bottom.</li>
+     * </ol>
+     */
     public void tick() {
         if (state.getPhase() != GameState.Phase.PLAYING) return;
 
@@ -88,14 +112,21 @@ public class GameEngine {
         return new Velocity(newDx, newDy);
     }
 
+    /** Moves the paddle one column to the left if not at the left wall. */
     public void movePaddleLeft() {
         board.getPaddle().moveLeft(board.getWidth());
     }
 
+    /** Moves the paddle one column to the right if not at the right wall. */
     public void movePaddleRight() {
         board.getPaddle().moveRight(board.getWidth());
     }
 
+    /**
+     * Places the ball above the paddle center and transitions the phase to
+     * {@link GameState.Phase#PLAYING}. Also re-launches after a
+     * {@link GameState.Phase#BALL_LOST} event.
+     */
     public void launchBall() {
         if (state.getPhase() == GameState.Phase.WAITING
                 || state.getPhase() == GameState.Phase.BALL_LOST) {

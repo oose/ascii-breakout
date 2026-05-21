@@ -9,10 +9,20 @@ import de.oose.breakout.input.TerminalInputSource;
 import de.oose.breakout.rendering.AsciiRenderer;
 import de.oose.breakout.rendering.Renderer;
 
+/**
+ * Entry point. Wires together the domain, engine, renderer, and input source,
+ * then drives the game loop at a fixed tick rate.
+ */
 public class Main {
 
     private static final int TICK_MILLIS = 100;
 
+    /**
+     * Starts the game.
+     *
+     * @param args command-line arguments (unused)
+     * @throws InterruptedException if the tick sleep is interrupted
+     */
     public static void main(String[] args) throws InterruptedException {
         GameBoard board = GameBoard.createDefault();
         GameState state = new GameState(3);

@@ -6,8 +6,24 @@ import de.oose.breakout.domain.Paddle;
 
 import java.util.List;
 
+/**
+ * Stateless detector that determines which surface (if any) the ball will hit
+ * during the next tick. Surfaces are tested in priority order: walls, bottom,
+ * paddle, then bricks (nearest brick wins).
+ */
 public class CollisionDetector {
 
+    /**
+     * Detects the first collision that will occur when the ball moves one tick.
+     *
+     * @param ball         the ball to test
+     * @param paddle       the player's paddle
+     * @param activeBricks bricks that have not yet been destroyed
+     * @param boardWidth   total board width in columns
+     * @param boardHeight  total board height in rows
+     * @return a {@link CollisionResult} describing the hit surface, or
+     *         {@link CollisionResult#none()} if no collision occurs
+     */
     public CollisionResult detect(Ball ball, Paddle paddle,
                                   List<Brick> activeBricks,
                                   int boardWidth, int boardHeight) {
